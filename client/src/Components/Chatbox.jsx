@@ -1,5 +1,7 @@
 import React, { useState, useEffect, useRef } from "react";
 import SendIcon from "@mui/icons-material/Send";
+import ReactMarkdown from "react-markdown";
+import remarkGfm from "remark-gfm";
 import mimobot from "../assets/mimobot_icon.png"
 
 function ChatBox() {
@@ -103,13 +105,17 @@ function ChatBox() {
     )}
 
   <div
-            className={`p-4 rounded-lg text-lg whitespace-pre-wrap ${
+            className={`p-4 rounded-lg text-lg ${
               msg.role === "user"
-                ? "bg-cyan-600 text-white"
-                : "bg-base-200"
+                ? "bg-cyan-600 text-white whitespace-pre-wrap"
+                : "bg-base-200 markdown-content"
             }`}
           >
-            {msg.text}
+            {msg.role === "bot" ? (
+              <ReactMarkdown remarkPlugins={[remarkGfm]}>{msg.text}</ReactMarkdown>
+            ) : (
+              msg.text
+            )}
           </div>
 
     
